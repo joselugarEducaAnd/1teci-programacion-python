@@ -80,9 +80,9 @@ for V in range(0, 13, 2):
 6 1.5
 8 2.0
 10 2.5
-12 3.0</code></pre></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Pasos con decimales: el truco del índice</p><p>Imagina que quieres una tabla del tiempo de 0 a 10 s, de medio segundo en medio segundo. Como <code>range</code> no admite decimales, no puedes escribir <code>range(0, 10, 0.5)</code>. El truco es contar los <b>pasos</b> con un número entero, <code>i</code>, y calcular el tiempo de cada paso dentro del bucle:</p><pre class="codigo"><code>n_pasos = int(t_final / dt) + 1     # el +1 es para incluir el instante final
+12 3.0</code></pre></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Pasos con decimales: el truco del índice</p><p>Imagina que quieres una tabla del tiempo de 0 a 10 s, de medio segundo en medio segundo. Como <code>range</code> no admite decimales, no puedes escribir <code>range(0, 10, 0.5)</code>. El truco es contar los <b>pasos</b> con un número entero, <code>i</code>, y calcular el tiempo de cada paso dentro del bucle:</p><pre class="codigo"><code>n_pasos = round(t_final / dt) + 1     # el +1 es para incluir el instante final
 for i in range(n_pasos):
-    t = i * dt</code></pre><p>Con <code>t_final = 10</code> y <code>dt = 0.5</code> salen 10 / 0,5 + 1 = 21 pasos, <code>i</code> va de 0 a 20 y <code>t</code> vale 0, 0.5, 1, 1.5… hasta 10.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Un bucle dentro de otro</p><p>Un bucle puede ir dentro de otro. Entonces, en cada vuelta del bucle de fuera, el de dentro da todas sus vueltas. En este ejemplo, para cada tensión se calculan tres potencias. El bucle de fuera no usa <code>range</code>: recorre dos tensiones escritas entre corchetes y separadas por comas, <code>[5, 12]</code>, así que da una vuelta con <code>V = 5</code> y otra con <code>V = 12</code>. Esa forma de escribir varios datos juntos se llama <b>lista</b>, y la verás a fondo más adelante.</p><pre class="codigo"><code># Bucles anidados: potencia para cada tensión y cada intensidad
+    t = i * dt</code></pre><p>Con <code>t_final = 10</code> y <code>dt = 0.5</code> salen 10 / 0,5 + 1 = 21 pasos, <code>i</code> va de 0 a 20 y <code>t</code> vale 0, 0.5, 1, 1.5… hasta 10.</p><p><b>¿Por qué <code>round</code> y no <code>int</code>?</b> Al dividir números con decimales, el resultado puede quedarse una pizca corto: en Python, <code>0.6 / 0.2</code> no da 3, sino <code>2.9999999999999996</code>. <code>int</code> quita los decimales y lo deja en 2, así que faltaría la última fila de la tabla. <code>round</code>, si no le dices cuántos decimales quieres, da el entero más cercano: 3. Elige un paso que quepa un número exacto de veces en el tiempo final.</p></div><div class="bloque bloque-teoria"><p class="bloque-titulo">Un bucle dentro de otro</p><p>Un bucle puede ir dentro de otro. Entonces, en cada vuelta del bucle de fuera, el de dentro da todas sus vueltas. En este ejemplo, para cada tensión se calculan tres potencias. El bucle de fuera no usa <code>range</code>: recorre dos tensiones escritas entre corchetes y separadas por comas, <code>[5, 12]</code>, así que da una vuelta con <code>V = 5</code> y otra con <code>V = 12</code>. Esa forma de escribir varios datos juntos se llama <b>lista</b>, y la verás a fondo más adelante.</p><pre class="codigo"><code># Bucles anidados: potencia para cada tensión y cada intensidad
 for V in [5, 12]:
     for I in range(1, 4):
         print(&quot;V =&quot;, V, &quot;I =&quot;, I, &quot;-&gt; P =&quot;, V * I, &quot;W&quot;)</code></pre><p class="cod-tit">En la consola</p><pre class="consola"><code>V = 5 I = 1 -&gt; P = 5 W
@@ -120,7 +120,7 @@ v0 = float(input(&quot;Velocidad inicial (m/s): &quot;))
 a = float(input(&quot;Aceleración (m/s^2): &quot;))
 t_final = float(input(&quot;Tiempo final (s): &quot;))
 dt = float(input(&quot;Paso de tiempo (s): &quot;))
-n_pasos = int(t_final / dt) + ____
+n_pasos = round(t_final / dt) + ____
 print(&quot;t   v   x&quot;)
 for i in range(____):
     t = i * ____
